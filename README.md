@@ -61,6 +61,38 @@ upper=$(printf '%s' "$text" | tr '[:lower:]' '[:upper:]')
 jq -cn --arg text "$upper" '{text: $text}'
 ```
 
+### Same tool in nushell
+
+Tools can be written in any language. Here is the same `upper` tool in nushell — the
+`discover` subcommand prints the metadata, and stdin carries the arguments JSON:
+
+```nushell
+#!/usr/bin/env -S nu --stdin
+# Save as ~/.local/share/script-mcp/tools/upper-nu and chmod +x.
+# Requires nushell.
+
+def main [] {
+  let payload = $in | from json
+  { text: ($payload.text | str uppercase) } | to json --raw | print
+}
+
+def "main discover" [] {
+  {
+    description: "Uppercases the given text"
+    inputSchema: {
+      type: "object"
+      properties: { text: { type: "string" } }
+      required: [text]
+    }
+    outputSchema: {
+      type: "object"
+      properties: { text: { type: "string" } }
+      required: [text]
+    }
+  } | to json --raw | print
+}
+```
+
 ## Tools directory resolution
 
 The directory is resolved in this order (first match wins):
