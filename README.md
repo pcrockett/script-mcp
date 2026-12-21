@@ -138,10 +138,12 @@ it to the laptop's server. Then point opencode at it in the sandbox's config:
 ```json
 {
   "mcp": {
-    "script": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8734/mcp",
-      "enabled": true
+    "servers": {
+      "script-mcp": {
+        "type": "remote",
+        "url": "http://127.0.0.1:8734/mcp",
+        "oauth": false
+      }
     }
   }
 }
