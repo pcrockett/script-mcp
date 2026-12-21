@@ -161,3 +161,11 @@ Security notes:
 ```sh
 CGO_ENABLED=0 go build -o script-mcp .
 ```
+
+## Releasing
+
+To cut a release: bump `const version` in `main.go`, push to `main`, then run `just
+release`. The recipe tags the commit on remote `main` as `v<version>` (refusing if the
+tag already exists) and pushes the tag, which triggers the Release workflow. That
+workflow runs `just check`, builds linux/darwin amd64/arm64 binaries, and creates a
+GitHub release with the binaries and a `checksums.txt` attached.

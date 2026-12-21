@@ -1,3 +1,4 @@
 /script-mcp
+/dist/
 *.test
 coverage.out
