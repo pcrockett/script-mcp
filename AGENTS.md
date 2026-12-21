@@ -4,6 +4,10 @@ An MCP (Model Context Protocol) server that exposes executable scripts as MCP to
 Streamable HTTP. See [README.md](README.md) for the tool contract, flags, and
 deployment.
 
+## Git operations
+
+Don't commit or push unless the user explicitly asks.
+
 ## Commands
 
 Everything goes through `just`; tools are managed by mise (see `mise.toml`):
