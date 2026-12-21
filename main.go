@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"runtime/debug"
 	"syscall"
 	"time"
 
@@ -23,6 +24,33 @@ func newLogger(debug bool) *slog.Logger {
 		level = slog.LevelDebug
 	}
 	return slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
+}
+
+func versionString() string {
+	s := "script-mcp " + version
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return s
+	}
+	var revision, modified string
+	for _, setting := range info.Settings {
+		switch setting.Key {
+		case "vcs.revision":
+			revision = setting.Value
+		case "vcs.modified":
+			modified = setting.Value
+		}
+	}
+	if revision == "" {
+		return s
+	}
+	if len(revision) > 8 {
+		revision = revision[:8]
+	}
+	if modified == "true" {
+		return s + " (git " + revision + " dirty)"
+	}
+	return s + " (git " + revision + ")"
 }
 
 func main() {
@@ -47,14 +75,20 @@ func run() error {
 	addr := flag.String("addr", envAddr, "listen address (env: SCRIPT_MCP_ADDR)")
 	toolsDir := flag.String("tools-dir", envToolsDir, "directory of executable tool scripts (env: SCRIPT_MCP_TOOLS_DIR)")
 	timeout := flag.Duration("timeout", envTimeout, "per-call execution timeout (env: SCRIPT_MCP_TIMEOUT)")
-	debug := flag.Bool("debug", envDebug, "enable debug logging (env: SCRIPT_MCP_DEBUG)")
+	debugFlag := flag.Bool("debug", envDebug, "enable debug logging (env: SCRIPT_MCP_DEBUG)")
+	showVersion := flag.Bool("version", false, "print version and exit")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(versionString())
+		return nil
+	}
 
 	if *timeout <= 0 {
 		return fmt.Errorf("--timeout must be positive, got %s", *timeout)
 	}
 
-	logger := newLogger(*debug)
+	logger := newLogger(*debugFlag)
 	slog.SetDefault(logger)
 
 	s := newScriptServer(*toolsDir, *timeout, logger)

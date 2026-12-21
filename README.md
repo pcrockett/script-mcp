@@ -113,9 +113,13 @@ scripts can be added, removed, or edited while the server runs.
 | `--tools-dir` | `SCRIPT_MCP_TOOLS_DIR` | XDG resolution (above) | Directory of tool scripts     |
 | `--timeout`   | `SCRIPT_MCP_TIMEOUT`   | `120s`                 | Per tool call execution limit |
 | `--debug`     | `SCRIPT_MCP_DEBUG`     | `false`                | Debug logging to stderr       |
+| `--version`   | —                      | —                      | Print version and exit        |
 
 Flags override env vars, which override the defaults. An env var with an invalid value
 (e.g. `SCRIPT_MCP_TIMEOUT=bogus`) prints a warning and falls back to the default.
+
+`--version` output includes the VCS revision (short git sha, `dirty` if the build tree
+was modified) when the binary was built from a git checkout.
 
 The MCP endpoint is served at `/mcp` (Streamable HTTP only, JSON responses; no stdio
 transport). POST request bodies are capped at 16 MiB (larger bodies get `413`);
