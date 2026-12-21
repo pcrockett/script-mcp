@@ -1,0 +1,17 @@
+[tools]
+"aqua:owenlamont/ryl" = "latest"
+arbitre = "3.1.0"
+dprint = "latest"
+go = "latest"
+just = "latest"
+pre-commit = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+staticcheck = "latest"
+yamlfmt = "latest"
+zizmor = "latest"
+
+[settings]
+lockfile_platforms = ["linux-x64", "linux-x64-musl", "linux-arm64", "linux-arm64-musl"]
+lockfile = true
+minimum_release_age = "1wk"

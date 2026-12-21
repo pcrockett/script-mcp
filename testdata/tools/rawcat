@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "discover" ]; then
+  echo '{"description":"Outputs its stdin verbatim; no outputSchema."}'
+  exit 0
+fi
+cat

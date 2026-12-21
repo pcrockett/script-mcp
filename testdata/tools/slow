@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "discover" ]; then
+  echo '{"description":"Sleeps for 60 seconds."}'
+  exit 0
+fi
+sleep 60

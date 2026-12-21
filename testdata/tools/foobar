@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "discover" ]; then
+  echo '{"outputSchema":{"type":"object","properties":{"result":{"type":"string"}},"required":["result"]}}'
+  exit 0
+fi
+echo '{"result":"foobar"}'

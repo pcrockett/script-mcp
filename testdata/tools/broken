@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "discover" ]; then
+  echo "discover failed" >&2
+  exit 1
+fi
+echo 'should never be called'

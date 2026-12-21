@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "discover" ]; then
+  echo '{"description":"Echoes the message argument back as JSON.","inputSchema":{"type":"object","properties":{"message":{"type":"string"}},"required":["message"]},"outputSchema":{"type":"object","properties":{"message":{"type":"string"}},"required":["message"]}}'
+  exit 0
+fi
+jq -c '{message: .message}'
