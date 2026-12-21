@@ -27,6 +27,11 @@ Everything goes through `just`; tools are managed by mise (see `mise.toml`):
   vX.Y.Z` comment; keep top-level `permissions: {}` and grant only what a job needs at
   the job level; never interpolate `${{ }}` inside `run:` — pass values through `env`.
   Workflows are audited by zizmor/arbitre/ryl/yamlfmt via `just lint`.
+- Go caching exists only in the CI `test` job (actions/cache for `~/go/pkg/mod` and
+  `~/.cache/go-build`, keyed on `go.sum`). The Release workflow intentionally uses no
+  caching (mise runs with `cache: false`, no Go cache steps) to protect release
+  artifacts from cache poisoning, since that job publishes binaries with `contents:
+  write`.
 - Formatting is enforced by pre-commit: dprint for Markdown (wrap 88), yamlfmt for YAML,
   gofmt for Go, shfmt for shell. Run `just lint` and keep its auto-fixes.
 
